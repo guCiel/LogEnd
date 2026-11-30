@@ -1,0 +1,56 @@
+# ============================================================
+# LogLens Samples - Multi-line Stack Traces
+# Python / Go / Java 日志中的多行崩溃信息
+# 自动被合并为单条 LogEvent，不会拆散
+# ============================================================
+# 无需指定格式，plain 模式自动处理
+# ============================================================
+
+# ── Python Traceback ──
+2026-07-09 10:00:01 ERROR Unhandled exception in request handler
+Traceback (most recent call last):
+  File "/app/handler.py", line 42, in handle_request
+    return process_order(order_id)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/order.py", line 88, in process_order
+    result = db.query("SELECT * FROM orders WHERE id = %s", order_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/db.py", line 25, in query
+    raise ConnectionError("database connection refused")
+ConnectionError: database connection refused
+
+# ── Go Panic ──
+2026-07-09 10:00:02 FATAL panic: runtime error: invalid memory address or nil pointer dereference
+goroutine 1 [running]:
+main.handleRequest(0xc000123456)
+        /app/main.go:42 +0xabc
+main.main()
+        /app/main.go:15 +0x123
+
+# ── Java Exception (Spring Boot) ──
+2026-07-09 10:00:03 ERROR [http-nio-8080-exec-1] o.a.c.c.C.[.[.[/].[dispatcherServlet] - Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception
+org.springframework.web.util.NestedServletException: Request processing failed; nested exception is java.lang.NullPointerException: Cannot invoke "com.example.OrderService.getOrder()" because "orderService" is null
+        at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014)
+        at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:898)
+        at javax.servlet.http.HttpServlet.service(HttpServlet.java:655)
+        at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:193)
+        ... 23 more
+Caused by: java.lang.NullPointerException: Cannot invoke "com.example.OrderService.getOrder()" because "orderService" is null
+        at com.example.OrderController.getOrder(OrderController.java:25)
+        at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+        ... 33 more
+
+# ── Normal log lines around stack traces ──
+2026-07-09 10:00:04 INFO Successfully recovered from previous error
+2026-07-09 10:00:05 ERROR Another timeout for user 123
+Traceback (most recent call last):
+  File "/app/handler.py", line 42, in handle_request
+    return process_order(order_id)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/order.py", line 88, in process_order
+    result = db.query("SELECT * FROM orders WHERE id = %s", order_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: query timed out after 30s
+
+2026-07-09 10:00:06 INFO Server resumed normal operation
+2026-07-09 10:00:07 INFO Health check passed

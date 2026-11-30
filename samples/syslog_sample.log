@@ -1,0 +1,27 @@
+# ============================================================
+# LogLens Samples - Syslog (RFC 3164)
+# Linux 系统日志、网络设备、Docker 容器、SSH 服务等
+# ============================================================
+# 自动检测: 根据内容自动识别
+# 手动指定: loglens analyze samples/syslog_sample.log -f syslog
+# ============================================================
+<134>Jul 10 10:00:01 webserver nginx[1234]: 2026/07/10 10:00:01 [error] 1234#0: *1 connect() failed (111: Connection refused) while connecting to upstream, client: 192.0.2.1, upstream: "http://198.51.100.10:8080"
+<134>Jul 10 10:00:02 webserver nginx[1234]: 2026/07/10 10:00:02 [error] 1234#0: *2 connect() failed (111: Connection refused) while connecting to upstream, client: 192.0.2.1, upstream: "http://198.51.100.10:8080"
+<133>Jul 10 10:00:03 dbserver postgres[2345]: [17718] LOG:  could not accept SSL connection: connection to client lost
+<134>Jul 10 10:00:04 dbserver postgres[2345]: [17719] ERROR:  connection to client lost during SSL handshake
+<134>Jul 10 10:00:05 dbserver postgres[2345]: [17720] ERROR:  relation "orders" does not exist at character 22
+<134>Jul 10 10:00:06 dbserver postgres[2345]: [17721] ERROR:  relation "orders" does not exist at character 22
+<134>Jul 10 10:00:07 dbserver postgres[2345]: [17722] ERROR:  relation "orders" does not exist at character 22
+<134>Jul 10 10:00:08 appserver java[3456]: Exception in thread "main" java.lang.NullPointerException
+<134>Jul 10 10:00:09 appserver java[3456]: 	at com.example.OrderService.process(OrderService.java:42)
+<134>Jul 10 10:00:10 appserver java[3456]: 	at com.example.Main.run(Main.java:15)
+<133>Jul 10 10:00:11 authserver sshd[4567]: Authentication failure for demo-user from 192.0.2.99 port 22 ssh2
+<133>Jul 10 10:00:12 authserver sshd[4567]: Authentication failure for demo-user from 192.0.2.99 port 22 ssh2
+<133>Jul 10 10:00:13 authserver sshd[4567]: Authentication failure for demo-user from 192.0.2.99 port 22 ssh2
+<134>Jul 10 10:00:14 webserver nginx[1234]: 2026/07/10 10:00:14 [error] 1234#0: *3 connect() failed (111: Connection refused) while connecting to upstream, client: 192.0.2.2, upstream: "http://198.51.100.10:8080"
+<134>Jul 10 10:00:15 dbserver postgres[2345]: [17723] ERROR:  connection to client lost during SSL handshake
+<131>Jul 10 10:01:01 appserver java[3456]: WARN  com.example.CacheClient - Redis connection timeout after 5s for host redis://198.51.100.2:6379
+<131>Jul 10 10:01:02 appserver java[3456]: WARN  com.example.CacheClient - Redis connection timeout after 5s for host redis://198.51.100.3:6379
+<134>Jul 10 10:02:01 dbserver postgres[2345]: [17724] ERROR:  relation "orders" does not exist at character 22
+<131>Jul 10 10:02:02 appserver java[3456]: WARN  com.example.CacheClient - Redis connection timeout after 5s for host redis://198.51.100.12:6379
+<133>Jul 10 10:03:01 authserver sshd[4567]: Authentication failure for demo-user from 192.0.2.99 port 22 ssh2

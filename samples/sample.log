@@ -1,0 +1,65 @@
+2026-07-09 10:00:01 ERROR payment timeout for user 123 order 999
+2026-07-09 10:00:02 ERROR payment timeout for user 456 order 1000
+2026-07-09 10:00:03 ERROR payment timeout for user 789 order 1001
+2026-07-09 10:00:04 ERROR redis connection refused at 198.51.100.2:6379
+2026-07-09 10:00:05 ERROR redis connection refused at 198.51.100.3:6379
+2026-07-09 10:00:06 WARN slow query detected: SELECT * FROM orders WHERE user_id = 123 took 5321ms
+2026-07-09 10:00:07 WARN slow query detected: SELECT * FROM orders WHERE user_id = 456 took 4890ms
+2026-07-09 10:00:08 INFO health check passed for service payment
+2026-07-09 10:00:09 INFO health check passed for service user
+2026-07-09 10:00:10 ERROR payment timeout for user 234 order 1002
+2026-07-09 10:00:11 ERROR redis connection refused at 198.51.100.2:6379
+2026-07-09 10:00:12 FATAL panic: runtime error: invalid memory address or nil pointer dereference
+goroutine 1 [running]:
+main.handleRequest(0xc000123456)
+        /app/main.go:42 +0x123
+main.main()
+        /app/main.go:15 +0x45
+2026-07-09 10:00:14 ERROR database connection pool exhausted for service payment
+2026-07-09 10:00:15 ERROR database connection pool exhausted for service user
+2026-07-09 10:00:16 ERROR database connection pool exhausted for service order
+2026-07-09 10:00:17 ERROR payment timeout for user 345 order 1003
+2026-07-09 10:00:18 ERROR payment timeout for user 567 order 1004
+2026-07-09 10:00:19 ERROR payment timeout for user 678 order 1005
+2026-07-09 10:00:20 WARN slow query detected: SELECT * FROM products WHERE category_id = 789 took 3201ms
+2026-07-09 10:00:21 WARN slow query detected: SELECT * FROM products WHERE category_id = 123 took 4500ms
+2026-07-09 10:00:22 ERROR api rate limit exceeded for token <TOKEN>
+2026-07-09 10:00:23 ERROR api rate limit exceeded for token <TOKEN>
+2026-07-09 10:00:24 INFO health check passed for service order
+2026-07-09 10:00:25 ERROR api rate limit exceeded for token <TOKEN>
+2026-07-09 10:00:26 ERROR redis connection refused at 198.51.100.4:6379
+2026-07-09 10:00:27 ERROR redis connection refused at 198.51.100.5:6379
+2026-07-09 10:00:28 ERROR redis connection refused at 198.51.100.2:6379
+2026-07-09 10:00:29 ERROR database connection pool exhausted for service auth
+2026-07-09 10:00:30 FATAL panic: runtime error: invalid memory address or nil pointer dereference
+goroutine 5 [running]:
+main.processOrder(0xc000789012)
+        /app/order.go:88 +0x234
+main.main()
+        /app/main.go:15 +0x45
+
+2026-07-09 10:01:00 ERROR payment timeout for user 890 order 1006
+2026-07-09 10:01:01 ERROR payment timeout for user 901 order 1007
+2026-07-09 10:01:02 ERROR payment timeout for user 012 order 1008
+2026-07-09 10:01:03 ERROR redis connection refused at 198.51.100.12:6379
+2026-07-09 10:01:04 ERROR redis connection refused at 198.51.100.13:6379
+2026-07-09 10:01:05 WARN slow query detected: SELECT * FROM inventory WHERE warehouse_id = 456 took 2100ms
+2026-07-09 10:01:06 WARN slow query detected: SELECT o.* FROM orders o JOIN users u ON o.user_id = u.id WHERE u.status = 'active' took 8900ms
+2026-07-09 10:01:07 ERROR api rate limit exceeded for token <TOKEN>
+2026-07-09 10:02:01 ERROR payment timeout for user 111 order 1009
+2026-07-09 10:02:02 ERROR payment timeout for user 222 order 1010
+2026-07-09 10:02:03 ERROR payment timeout for user 333 order 1011
+2026-07-09 10:02:04 ERROR database connection pool exhausted for service notification
+2026-07-09 10:02:05 ERROR database connection pool exhausted for service cache
+2026-07-09 10:02:06 ERROR database connection pool exhausted for service scheduler
+2026-07-09 10:02:07 ERROR redis connection refused at 198.51.100.13:6379
+2026-07-09 10:02:08 ERROR redis connection refused at 198.51.100.14:6379
+2026-07-09 10:03:01 ERROR payment timeout for user 444 order 1012
+2026-07-09 10:03:02 ERROR payment timeout for user 555 order 1013
+2026-07-09 10:03:03 ERROR payment timeout for user 666 order 1014
+2026-07-09 10:03:04 ERROR database connection pool exhausted for service analytics
+2026-07-09 10:04:01 ERROR payment timeout for user 777 order 1015
+2026-07-09 10:04:02 ERROR payment timeout for user 888 order 1016
+2026-07-09 10:04:03 ERROR payment timeout for user 999 order 1017
+2026-07-09 10:05:01 ERROR redis connection refused at 198.51.100.15:6379
+2026-07-09 10:05:02 ERROR redis connection refused at 198.51.100.16:6379

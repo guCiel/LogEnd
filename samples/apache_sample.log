@@ -1,0 +1,23 @@
+# ============================================================
+# LogLens Samples - Apache / Nginx Combined Log Format
+# Web 服务器、CDN、反向代理标准日志格式
+# ============================================================
+# 自动检测: 根据内容自动识别
+# 手动指定: loglens analyze samples/apache_sample.log -f apache
+# ============================================================
+192.0.2.10 - - [10/Jul/2026:10:00:01 +0800] "GET /api/users HTTP/1.1" 200 1234 "-" "Mozilla/5.0"
+192.0.2.10 - - [10/Jul/2026:10:00:02 +0800] "GET /api/users HTTP/1.1" 200 1234 "-" "Mozilla/5.0"
+192.0.2.1 - admin [10/Jul/2026:10:00:03 +0800] "POST /api/payment HTTP/1.1" 500 89 "-" "curl/7.68"
+192.0.2.1 - admin [10/Jul/2026:10:00:04 +0800] "POST /api/payment HTTP/1.1" 500 89 "-" "curl/7.68"
+192.0.2.20 - - [10/Jul/2026:10:00:05 +0800] "GET /api/products HTTP/1.1" 200 5678 "https://shop.example.com" "Mozilla/5.0"
+192.0.2.30 - - [10/Jul/2026:10:00:06 +0800] "GET /not-found HTTP/1.1" 404 23 "-" "Mozilla/5.0"
+192.0.2.30 - - [10/Jul/2026:10:00:07 +0800] "GET /not-found HTTP/1.1" 404 23 "-" "Mozilla/5.0"
+192.0.2.2 - - [10/Jul/2026:10:00:08 +0800] "POST /api/login HTTP/1.1" 401 45 "-" "python-requests/2.28"
+192.0.2.2 - - [10/Jul/2026:10:00:09 +0800] "POST /api/login HTTP/1.1" 401 45 "-" "python-requests/2.28"
+192.0.2.2 - - [10/Jul/2026:10:00:10 +0800] "POST /api/login HTTP/1.1" 401 45 "-" "python-requests/2.28"
+192.0.2.10 - - [10/Jul/2026:10:00:11 +0800] "GET /api/orders/999 HTTP/1.1" 500 50 "-" "Mozilla/5.0"
+192.0.2.10 - - [10/Jul/2026:10:00:12 +0800] "GET /api/orders/1000 HTTP/1.1" 500 50 "-" "Mozilla/5.0"
+192.0.2.40 - - [10/Jul/2026:10:01:01 +0800] "GET /api/users HTTP/1.1" 200 1234 "-" "Mozilla/5.0"
+192.0.2.3 - - [10/Jul/2026:10:01:02 +0800] "POST /api/payment HTTP/1.1" 500 89 "-" "curl/7.68"
+192.0.2.50 - - [10/Jul/2026:10:02:01 +0800] "GET /api/products HTTP/1.1" 200 5678 "-" "Mozilla/5.0"
+192.0.2.10 - - [10/Jul/2026:10:03:01 +0800] "GET /api/orders/1009 HTTP/1.1" 500 50 "-" "Mozilla/5.0"

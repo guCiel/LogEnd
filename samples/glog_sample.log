@@ -1,0 +1,27 @@
+# ============================================================
+# LogLens Samples - Glog Format (Google Logging)
+# Kubernetes 核心组件 (kubelet, scheduler, controller-manager etc.)
+# 以及使用 glog 的 Go 应用
+# ============================================================
+# 自动检测: 根据内容自动识别
+# 手动指定: loglens analyze samples/glog_sample.log -f glog
+# ============================================================
+I0709 10:00:00.000001   12345 main.go:100] Starting application server on port 8080
+I0709 10:00:00.000002   12345 main.go:150] Connected to database at postgres://198.51.100.1:5432
+I0709 10:00:01.123456   12345 server.go:200] Health check passed for service payment
+I0709 10:00:02.234567   12345 server.go:200] Health check passed for service user
+E0709 10:00:03.345678   24680 payment.go:50] Failed to process payment for order 999: connection timeout
+E0709 10:00:04.456789   24680 payment.go:50] Failed to process payment for order 1000: connection timeout
+E0709 10:00:05.567890   24680 payment.go:50] Failed to process payment for order 1001: connection timeout
+I0709 10:00:06.678901   12345 server.go:200] Health check passed for service order
+W0709 10:00:07.789012   13579 cache.go:300] Redis connection to 198.51.100.2:6379 refused, retrying in 1s
+W0709 10:00:08.890123   13579 cache.go:300] Redis connection to 198.51.100.3:6379 refused, retrying in 1s
+E0709 10:00:09.901234   24680 payment.go:55] Database connection pool exhausted: 50/50 connections in use
+E0709 10:00:10.012345   24680 payment.go:55] Database connection pool exhausted: 50/50 connections in use
+W0709 10:00:11.123456   13579 cache.go:300] Redis connection to 198.51.100.12:6379 refused, retrying in 1s
+I0709 10:00:12.234567   12345 server.go:200] Health check passed for service payment
+I0709 10:00:13.345678   12345 server.go:200] Health check passed for service user
+E0709 10:00:14.456789   24680 payment.go:55] Database connection pool exhausted: 50/50 connections in use
+E0709 10:01:01.123456   24680 payment.go:50] Failed to process payment for order 1009: connection timeout
+W0709 10:02:01.234567   13579 cache.go:300] Redis connection to 198.51.100.13:6379 refused, retrying in 1s
+E0709 10:03:01.345678   24680 payment.go:50] Failed to process payment for order 1012: connection timeout

@@ -1,0 +1,26 @@
+# ============================================================
+# LogLens Samples - Logfmt (key=value)
+# Go 应用、Prometheus 生态、云原生组件常用格式
+# ============================================================
+# 自动检测: 根据内容自动识别
+# 手动指定: loglens analyze samples/logfmt_sample.log -f logfmt
+# ============================================================
+ts=2026-07-09T10:00:01Z level=error msg="payment timeout" user_id=123 order_id=999 duration_ms=3021
+ts=2026-07-09T10:00:02Z level=error msg="payment timeout" user_id=456 order_id=1000 duration_ms=5123
+ts=2026-07-09T10:00:03Z level=error msg="payment timeout" user_id=789 order_id=1001 duration_ms=2845
+ts=2026-07-09T10:00:04Z level=error msg="redis connection refused" host=198.51.100.2 port=6379
+ts=2026-07-09T10:00:05Z level=error msg="redis connection refused" host=198.51.100.3 port=6379
+ts=2026-07-09T10:00:06Z level=warn msg="slow query detected" query="SELECT * FROM orders WHERE user_id = 123" duration_ms=5321
+ts=2026-07-09T10:00:07Z level=warn msg="slow query detected" query="SELECT * FROM orders WHERE user_id = 456" duration_ms=4890
+ts=2026-07-09T10:00:08Z level=info msg="health check passed" service=payment
+ts=2026-07-09T10:00:10Z level=error msg="payment timeout" user_id=234 order_id=1002 duration_ms=4102
+ts=2026-07-09T10:00:11Z level=error msg="redis connection refused" host=198.51.100.2 port=6379
+ts=2026-07-09T10:00:14Z level=error msg="database connection pool exhausted" service=payment pool_size=50 active=50
+ts=2026-07-09T10:00:15Z level=error msg="database connection pool exhausted" service=user pool_size=20 active=20
+ts=2026-07-09T10:00:22Z level=error msg="api rate limit exceeded" token=<TOKEN> limit=100
+ts=2026-07-09T10:00:23Z level=error msg="api rate limit exceeded" token=<TOKEN> limit=100
+ts=2026-07-09T10:01:03Z level=error msg="redis connection refused" host=198.51.100.12 port=6379
+ts=2026-07-09T10:02:01Z level=error msg="payment timeout" user_id=111 order_id=1009 duration_ms=6001
+ts=2026-07-09T10:02:04Z level=error msg="database connection pool exhausted" service=notification pool_size=10 active=10
+ts=2026-07-09T10:03:01Z level=error msg="payment timeout" user_id=444 order_id=1012 duration_ms=150
+ts=2026-07-09T10:03:07Z level=error msg="redis connection refused" host=198.51.100.13 port=6379

@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "loglens"
+version = "0.1.0"
+description = "Turn noisy logs into actionable error clusters"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+keywords = ["log", "analysis", "clustering", "devops", "sre"]
+
+authors = [
+    {name = "LogEnd contributors"},
+]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Logging",
+    "Topic :: Utilities",
+]
+
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/LogEnd/loglens"
+Source = "https://github.com/LogEnd/loglens"
+BugTracker = "https://github.com/LogEnd/loglens/issues"
+
+[project.scripts]
+loglens = "loglens.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["loglens*"]

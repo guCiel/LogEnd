@@ -1,0 +1,32 @@
+# ============================================================
+# LogLens Samples - Plain Text Log
+# 普通文本日志格式（最常见，各种框架默认输出）
+# ============================================================
+# 自动检测: 默认支持，无需 -f 参数
+# 手动指定: loglens analyze samples/plain_sample.log
+# ============================================================
+
+2026-07-09 10:00:01 ERROR payment timeout for user 123 order 999
+2026-07-09 10:00:02 ERROR payment timeout for user 456 order 1000
+2026-07-09 10:00:03 ERROR payment timeout for user 789 order 1001
+2026-07-09 10:00:04 ERROR redis connection refused at 198.51.100.2:6379
+2026-07-09 10:00:05 ERROR redis connection refused at 198.51.100.3:6379
+2026-07-09 10:00:06 WARN slow query detected: SELECT * FROM orders WHERE user_id = 123 took 5321ms
+2026-07-09 10:00:07 WARN slow query detected: SELECT * FROM orders WHERE user_id = 456 took 4890ms
+2026-07-09 10:00:08 INFO health check passed for service payment
+2026-07-09 10:00:10 ERROR payment timeout for user 234 order 1002
+2026-07-09 10:00:11 ERROR redis connection refused at 198.51.100.2:6379
+2026-07-09 10:00:14 ERROR database connection pool exhausted for service payment
+2026-07-09 10:00:15 ERROR database connection pool exhausted for service user
+2026-07-09 10:00:22 ERROR api rate limit exceeded for token <TOKEN>
+2026-07-09 10:00:23 ERROR api rate limit exceeded for token <TOKEN>
+2026-07-09 10:00:25 ERROR api rate limit exceeded for token <TOKEN>
+2026-07-09 10:01:03 ERROR redis connection refused at 198.51.100.12:6379
+2026-07-09 10:01:07 ERROR api rate limit exceeded for token <TOKEN>
+2026-07-09 10:02:01 ERROR payment timeout for user 111 order 1009
+2026-07-09 10:02:04 ERROR database connection pool exhausted for service notification
+2026-07-09 10:02:07 ERROR redis connection refused at 198.51.100.13:6379
+2026-07-09 10:03:01 ERROR payment timeout for user 444 order 1012
+2026-07-09 10:03:04 ERROR database connection pool exhausted for service analytics
+2026-07-09 10:04:01 ERROR payment timeout for user 777 order 1015
+2026-07-09 10:05:01 ERROR redis connection refused at 198.51.100.15:6379
